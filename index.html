@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOSIQATI | Ultra Premium Experience</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        :root {
+            --bg: #06060d;
+            --bg2: #0d1020;
+            --gold: #ffd86b;
+            --purple: #7b61ff;
+            --blue: #2ec5ff;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.06);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background:
+                radial-gradient(circle at top right, rgba(123, 97, 255, 0.25), transparent 30%),
+                radial-gradient(circle at bottom left, rgba(46, 197, 255, 0.15), transparent 30%),
+                linear-gradient(180deg, #06060d, #0b1020, #050507);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+            perspective: 2000px;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 70px 70px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050507;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--gold), var(--purple));
+            border-radius: 50px;
+        }
+
+        .cursor-glow {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(123, 97, 255, 0.2), transparent 70%);
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            mix-blend-mode: screen;
+            filter: blur(20px);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 9999;
+            background: rgba(5, 5, 12, 0.5);
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .logo {
+            text-decoration: none;
+            font-size: 38px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, var(--gold), white, var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 25px rgba(255, 216, 107, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 700;
+            transition: .4s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--purple));
+            transition: .4s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 180px 5% 100px;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(123, 97, 255, 0.35), transparent 70%);
+            top: -200px;
+            right: -100px;
+            filter: blur(80px);
+            animation: pulse 8s infinite alternate;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(46, 197, 255, 0.2), transparent 70%);
+            bottom: -150px;
+            left: -150px;
+            filter: blur(90px);
+        }
+
+        @keyframes pulse {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.2);
+            }
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 80px;
+            width: 100%;
+            max-width: 1500px;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 78px;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            font-weight: 900;
+        }
+
+        .hero-text h1 span {
+            background: linear-gradient(45deg, var(--gold), white, var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            color: #d2d2d2;
+            font-size: 20px;
+            line-height: 2;
+            margin-bottom: 40px;
+            max-width: 700px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 18px 38px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 800;
+            transition: .5s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--gold), #ffae00);
+            color: black;
+            box-shadow: 0 0 40px rgba(255, 216, 107, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 0 60px rgba(255, 216, 107, 0.5);
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            backdrop-filter: blur(15px);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 650px;
+            transform-style: preserve-3d;
+        }
+
+        .music-ring {
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+
+        .ring1 {
+            width: 520px;
+            height: 520px;
+        }
+
+        .ring2 {
+            width: 680px;
+            height: 680px;
+            animation-direction: reverse;
+        }
+
+        .ring3 {
+            width: 820px;
+            height: 820px;
+            animation-duration: 35s;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .floating-main {
+            width: 450px;
+            animation: floating 6s ease-in-out infinite;
+            filter: drop-shadow(0 0 45px rgba(123, 97, 255, 0.4));
+            z-index: 3;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes floating {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotateY(0deg);
+            }
+
+            50% {
+                transform: translateY(-25px) rotateY(10deg);
+            }
+        }
+
+        .glass-panel {
+            position: absolute;
+            backdrop-filter: blur(25px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .panel-top {
+            top: 50px;
+            right: -20px;
+            animation: floatBox 6s ease-in-out infinite;
+        }
+
+        .panel-bottom {
+            bottom: 40px;
+            left: -20px;
+            animation: floatBox 7s ease-in-out infinite reverse;
+        }
+
+        @keyframes floatBox {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .panel-title {
+            font-size: 14px;
+            color: var(--gold);
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .panel-value {
+            font-size: 28px;
+            font-weight: 900;
+        }
+
+        .section {
+            padding: 120px 7%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title h2 {
+            font-size: 60px;
+            margin-bottom: 20px;
+            font-weight: 900;
+            background: linear-gradient(45deg, white, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title p {
+            color: #bdbdbd;
+            max-width: 900px;
+            margin: auto;
+            line-height: 2;
+            font-size: 18px;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .experience-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 35px;
+            overflow: hidden;
+            transition: .6s;
+            min-height: 450px;
+            backdrop-filter: blur(25px);
+            transform-style: preserve-3d;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-18px) rotateX(5deg) rotateY(-5deg);
+            border-color: rgba(255, 216, 107, 0.4);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .experience-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .experience-content {
+            padding: 30px;
+        }
+
+        .experience-content h3 {
+            font-size: 28px;
+            margin-bottom: 18px;
+            color: white;
+        }
+
+        .experience-content p {
+            color: #c9c9c9;
+            line-height: 2;
+            margin-bottom: 25px;
+        }
+
+        .mini-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 800;
+            transition: .4s;
+        }
+
+        .mini-btn:hover {
+            gap: 18px;
+        }
+
+        .wave-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            padding: 140px 0;
+        }
+
+        .wave {
+            width: 10px;
+            background: linear-gradient(var(--purple), var(--gold));
+            border-radius: 50px;
+            animation: wave 1.2s infinite ease-in-out;
+        }
+
+        .wave:nth-child(1) {
+            height: 70px;
+            animation-delay: 0s;
+        }
+
+        .wave:nth-child(2) {
+            height: 120px;
+            animation-delay: .2s;
+        }
+
+        .wave:nth-child(3) {
+            height: 170px;
+            animation-delay: .4s;
+        }
+
+        .wave:nth-child(4) {
+            height: 120px;
+            animation-delay: .6s;
+        }
+
+        .wave:nth-child(5) {
+            height: 70px;
+            animation-delay: .8s;
+        }
+
+        @keyframes wave {
+
+            0%,
+            100% {
+                transform: scaleY(1);
+            }
+
+            50% {
+                transform: scaleY(1.5);
+            }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 35px;
+            padding: 50px 30px;
+            text-align: center;
+            transition: .5s;
+            backdrop-filter: blur(20px);
+        }
+
+        .stat-box:hover {
+            transform: translateY(-15px);
+            border-color: rgba(255, 216, 107, 0.4);
+        }
+
+        .stat-number {
+            font-size: 60px;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--gold), white);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .stat-label {
+            color: #d0d0d0;
+            font-size: 18px;
+        }
+
+        .cta-section {
+            padding: 120px 7%;
+        }
+
+        .cta-box {
+            position: relative;
+            border-radius: 45px;
+            overflow: hidden;
+            padding: 100px 50px;
+            text-align: center;
+            background:
+                linear-gradient(rgba(5, 5, 10, 0.8), rgba(5, 5, 10, 0.9)),
+                url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=2000&auto=format&fit=crop') center/cover;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+        }
+
+        .cta-box h2 {
+            font-size: 64px;
+            margin-bottom: 25px;
+        }
+
+        .cta-box p {
+            max-width: 900px;
+            margin: auto;
+            color: #d8d8d8;
+            line-height: 2;
+            margin-bottom: 45px;
+            font-size: 18px;
+        }
+
+        footer {
+            padding: 60px 7%;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        footer p {
+            color: #b9b9b9;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #d6d6d6;
+            text-decoration: none;
+            transition: .4s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        @media(max-width: 1100px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text p {
+                margin-inline: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-text h1 {
+                font-size: 58px;
+            }
+        }
+
+        @media(max-width: 768px) {
+            nav {
+                padding: 20px;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                padding-top: 220px;
+            }
+
+            .hero-text h1,
+            .section-title h2,
+            .cta-box h2 {
+                font-size: 42px;
+            }
+
+            .floating-main {
+                width: 300px;
+            }
+
+            .ring1 {
+                width: 340px;
+                height: 340px;
+            }
+
+            .ring2 {
+                width: 450px;
+                height: 450px;
+            }
+
+            .ring3 {
+                width: 560px;
+                height: 560px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <nav>
+        <a href="index.html" class="logo">MOSIQATI</a>
+
+        <div class="nav-links">
+            <a href="index.html" class="active">الرئيسية</a>
+            <a href="store.html">المتجر</a>
+            <a href="offers.html">العروض</a>
+            <a href="gifts.html">الهدايا</a>
+            <a href="about.html">من نحن</a>
+            <a href="contact.html">تواصل معنا</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-text">
+                <h1>
+                    عالم موسيقي <span>يتجاوز الخيال</span>
+                </h1>
+
+                <p>
+                    MOSIQATI ليست مجرد منصة موسيقية، بل تجربة بصرية وصوتية سينمائية صُممت لتمنح الفنانين، المنتجين،
+                    والعاشقين للموسيقى بيئة مستقبلية مليئة بالإبداع والطاقة والإلهام.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="store.html" class="btn btn-primary">استكشف العالم الموسيقي</a>
+                    <a href="about.html" class="btn btn-secondary">تعرف على التجربة</a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="music-ring ring1"></div>
+                <div class="music-ring ring2"></div>
+                <div class="music-ring ring3"></div>
+
+                <img class="floating-main"
+                    src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1200&auto=format&fit=crop"
+                    alt="Music">
+
+                <div class="glass-panel panel-top">
+                    <div class="panel-title">PREMIUM EXPERIENCE</div>
+                    <div class="panel-value">4K AUDIO</div>
+                </div>
+
+                <div class="glass-panel panel-bottom">
+                    <div class="panel-title">LIVE PERFORMANCE</div>
+                    <div class="panel-value">360° IMMERSION</div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <div class="section-title">
+            <h2>تجارب موسيقية خارقة</h2>
+            <p>
+            </p>
+        </div>
+
+        <div class="experience-grid">
+
+            <div class="experience-card">
+                <img src="https://images.unsplash.com/photo-1499364615650-ec38552f4f34?q=80&w=1200&auto=format&fit=crop"
+                    alt="concert">
+
+                <div class="experience-content">
+                    <h3>عروض موسيقية سينمائية</h3>
+                    <p>
+                        أجواء ضخمة مستوحاة من الحفلات العالمية مع إضاءات مستقبلية وتأثيرات مرئية نابضة بالحياة.
+                    </p>
+                    <a href="offers.html" class="mini-btn">استكشف العروض ←</a>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?q=80&w=1200&auto=format&fit=crop"
+                    alt="dj">
+
+                <div class="experience-content">
+                    <h3>استوديوهات احترافية</h3>
+                    <p>
+                        بيئات إنتاج وتوزيع موسيقي مصممة لعشاق الجودة العالية والإبداع الحر بدون حدود.
+                    </p>
+                    <a href="store.html" class="mini-btn">دخول الاستوديو ←</a>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <img src="https://images.unsplash.com/photo-1501612780327-45045538702b?q=80&w=1200&auto=format&fit=crop"
+                    alt="neon music">
+
+                <div class="experience-content">
+                    <h3>مستقبل الموسيقى الرقمية</h3>
+                    <p>
+                        واجهات متطورة وتأثيرات تفاعلية تجعل الموسيقى تنبض بصرياً بطريقة لم تشاهدها من قبل.
+                    </p>
+                    <a href="gifts.html" class="mini-btn">استكشف المفاجآت ←</a>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="wave-section">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </section>
+
+    <section class="section">
+
+        <div class="section-title">
+            <h2>أرقام تصنع الفرق</h2>
+            <p>
+                تجربة موسيقية متكاملة مدعومة بتقنيات تصميم حديثة وحركة ديناميكية تمنح الموقع طابعاً عالمياً استثنائياً.
+            </p>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-box">
+                <div class="stat-number">4K</div>
+                <div class="stat-label">جودة بصرية سينمائية</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-number">360°</div>
+                <div class="stat-label">تفاعل ثلاثي الأبعاد</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">تجربة موسيقية مستمرة</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">إبداع بدون حدود</div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="cta-section">
+
+        <div class="cta-box">
+            <h2>ادخل إلى مستقبل الموسيقى</h2>
+
+            <p>
+                تجربة بصرية مذهلة، واجهة مستقبلية، حركة سينمائية، وتصميم فاخر يجعل MOSIQATI أكثر من مجرد موقع...
+                بل عالم موسيقي كامل.
+            </p>
+
+            <a href="contact.html" class="btn btn-primary">ابدأ الرحلة الآن</a>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>
+            © 2026 MOSIQATI — جميع الحقوق محفوظة.
+        </p>
+
+        <div class="footer-links">
+            <a href="index.html">الرئيسية</a>
+            <a href="store.html">المتجر</a>
+            <a href="offers.html">العروض</a>
+            <a href="gifts.html">الهدايا</a>
+            <a href="about.html">من نحن</a>
+            <a href="contact.html">تواصل معنا</a>
+        </div>
+    </footer>
+
+    <script>
+        const glow = document.getElementById('cursorGlow');
+
+        document.addEventListener('mousemove', e => {
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+
+        const cards = document.querySelectorAll('.experience-card');
+
+        cards.forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const rotateY = ((x / rect.width) - 0.5) * 18;
+                const rotateX = ((y / rect.height) - 0.5) * -18;
+
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-15px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+            });
+        });
+    </script>
+
+</body>
+
+</html>

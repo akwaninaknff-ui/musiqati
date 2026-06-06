@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من نحن | MOSIQATI BY MOHAMMED AKWANIN</title>
+
+    <!-- استيراد الخطوط الفاخرة والأيقونات -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Cinzel:wght@700;900&family=Poppins:wght@300;600;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ===== الإعدادات العالمية والمؤثرات البصرية ===== */
+        :root {
+            --gold: #ffd700;
+            --gold-glow: rgba(255, 215, 0, 0.35);
+            --neon-blue: #00f0ff;
+            --neon-purple: #9d00ff;
+            --bg-deep: #030308;
+            --glass-card: rgba(15, 15, 30, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-deep);
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ===== الخلفية الفضائية ===== */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(0, 240, 255, 0.06) 0px, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(157, 0, 255, 0.08) 0px, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.02) 0px, transparent 50%);
+            z-index: -2;
+            animation: pulseBackground 20s ease infinite alternate;
+        }
+
+        @keyframes pulseBackground {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.05);
+            }
+        }
+
+        .ambient-glow {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.3) 1px, transparent 0);
+            background-size: 50px 50px;
+            opacity: 0.2;
+            animation: floatingStars 150s linear infinite;
+        }
+
+        @keyframes floatingStars {
+            from {
+                background-position: 0 0;
+            }
+
+            to {
+                background-position: 1000px 1000px;
+            }
+        }
+
+        /* ===== NAVBAR خارق ===== */
+        .navbar {
+            width: 100%;
+            padding: 18px 6%;
+            background: rgba(3, 3, 8, 0.78);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 2000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #ffffff, var(--gold), #ffffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineText 4s linear infinite;
+        }
+
+        @keyframes shineText {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 700;
+            transition: 0.35s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+
+        .nav-links a::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg,
+                    rgba(255, 215, 0, 0.12),
+                    rgba(0, 240, 255, 0.12));
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .nav-links a:hover::before,
+        .nav-links a.active::before {
+            opacity: 1;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+            border-color: rgba(255, 215, 0, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.1);
+        }
+
+        .nav-links a span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 25px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            background: linear-gradient(to bottom, rgba(3, 3, 8, 0.2), var(--bg-deep));
+        }
+
+        .hero-art-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0.12;
+            background: url('https://img.freepik.com/free-vector/abstract-sound-wave-line-pattern-background_1409-1025.jpg') center/cover no-repeat;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .hero-content h1 {
+            font-size: 75px;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 25px;
+            line-height: 1.2;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-content h1 span {
+            color: var(--gold);
+            text-shadow: 0 0 40px var(--gold-glow);
+        }
+
+        .hero-content p {
+            max-width: 850px;
+            margin: auto;
+            font-size: 22px;
+            line-height: 1.8;
+            color: #cbd5e1;
+            font-weight: 300;
+        }
+
+        .hero-content button {
+            margin-top: 45px;
+            padding: 18px 45px;
+            border: none;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--gold), #ffa500);
+            color: black;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .hero-content button:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 40px var(--gold-glow);
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline-section {
+            padding: 120px 20px;
+            position: relative;
+            width: 100%;
+        }
+
+        .timeline-title {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .timeline-title h2 {
+            font-size: 55px;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .timeline-title h2 span {
+            color: var(--neon-blue);
+        }
+
+        .timeline-title p {
+            color: #94a3b8;
+            font-size: 20px;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            transform: translateX(-50%);
+            background: linear-gradient(to bottom,
+                    var(--neon-blue),
+                    var(--gold),
+                    var(--neon-purple),
+                    transparent);
+            border-radius: 10px;
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            margin-bottom: 60px;
+            display: flex;
+        }
+
+        .timeline-item:nth-child(odd) {
+            align-self: flex-start;
+            padding-left: 50px;
+        }
+
+        .timeline-item:nth-child(even) {
+            align-self: flex-end;
+            padding-right: 50px;
+            direction: ltr;
+        }
+
+        .timeline-item:nth-child(even) .timeline-card {
+            direction: rtl;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            top: 40px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--bg-deep);
+            border: 4px solid var(--neon-blue);
+            z-index: 10;
+        }
+
+        .timeline-item:nth-child(odd)::before {
+            left: -11px;
+        }
+
+        .timeline-item:nth-child(even)::before {
+            right: -11px;
+        }
+
+        .timeline-card {
+            background: var(--glass-card);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            width: 100%;
+            overflow: hidden;
+            transition: 0.5s ease;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .timeline-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 240, 255, 0.35);
+        }
+
+        .cartoon-container {
+            width: 100%;
+            height: 240px;
+            background: linear-gradient(135deg,
+                    rgba(255, 255, 255, 0.02),
+                    rgba(0, 0, 0, 0.4));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            border-bottom: 1px solid var(--glass-border);
+            overflow: hidden;
+        }
+
+        .cartoon-container i {
+            font-size: 85px;
+            background: linear-gradient(45deg,
+                    var(--neon-blue),
+                    var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .timeline-content {
+            padding: 30px;
+        }
+
+        .timeline-content h3 {
+            font-size: 38px;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .timeline-content h4 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .timeline-content p {
+            color: #94a3b8;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* ===== STATS ===== */
+        .stats {
+            padding: 100px 40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 45px 20px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            transition: 0.4s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+        }
+
+        .stat-box i {
+            font-size: 35px;
+            color: var(--neon-blue);
+            margin-bottom: 15px;
+        }
+
+        .stat-box h2 {
+            font-size: 55px;
+            color: var(--gold);
+        }
+
+        .stat-box p {
+            color: #94a3b8;
+        }
+
+        /* ===== CTA ===== */
+        .cta {
+            padding: 140px 20px;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 55px;
+            color: var(--gold);
+            margin-bottom: 25px;
+        }
+
+        .cta p {
+            max-width: 800px;
+            margin: auto;
+            color: #cbd5e1;
+            line-height: 1.9;
+            font-size: 22px;
+            margin-bottom: 45px;
+        }
+
+        .cta button {
+            padding: 20px 55px;
+            border: none;
+            border-radius: 20px;
+            background: white;
+            color: black;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.4s ease;
+        }
+
+        .cta button:hover {
+            transform: scale(1.05);
+            background: var(--gold);
+        }
+
+        footer {
+            background: #020205;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        footer p {
+            color: #475569;
+            font-size: 14px;
+        }
+
+        footer .signature {
+            font-family: 'Cinzel', serif;
+            color: white;
+            margin-top: 8px;
+        }
+
+        /* ===== MOBILE ===== */
+        @media(max-width:950px) {
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 90px;
+                right: 20px;
+                width: 240px;
+                flex-direction: column;
+                background: rgba(10, 10, 20, 0.95);
+                border: 1px solid var(--glass-border);
+                border-radius: 20px;
+                padding: 20px;
+                display: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero-content h1 {
+                font-size: 45px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+
+            .timeline::before {
+                left: 20px;
+                transform: none;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-right: 45px !important;
+                padding-left: 0 !important;
+            }
+
+            .timeline-item::before {
+                right: -11px !important;
+                left: auto !important;
+            }
+
+            .timeline-item:nth-child(even) {
+                direction: rtl;
+            }
+
+            .timeline-title h2,
+            .cta h2 {
+                font-size: 40px;
+            }
+
+            .cta p {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- الخلفية -->
+    <div class="ambient-glow"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">MOSIQATI</div>
+
+        <div class="menu-btn" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="index.html"><span>الرئيسية</span></a>
+            <a href="store.html"><span>المتجر</span></a>
+            <a href="offers.html"><span>العروض</span></a>
+            <a href="gifts.html"><span>الهدايا</span></a>
+            <a href="about.html" class="active"><span>من نحن</span></a>
+            <a href="contact.html"><span>تواصل معنا</span></a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-art-bg"></div>
+
+        <div class="hero-content">
+            <h1>رحلة <span>MOSIQATI</span></h1>
+
+            <p>
+                لم تبدأ MOSIQATI كمتجر عابر... بل تجسدت كحلم فني متكامل في أروقة النغم،
+                لتتحول اليوم إلى مجتمع كوني يجمع عشاق الموسيقى، الفن، والإبداع الخالص.
+            </p>
+
+            <button onclick="document.querySelector('.timeline-section').scrollIntoView()">
+                اكتشف الخريطة الزمنية
+            </button>
+        </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="timeline-section">
+
+        <div class="timeline-title">
+            <h2>خريطة <span>المسار الإبداعي</span></h2>
+            <p>سيمفونية تاريخية شُيدت بالشغف، وصُممت بأعلى معايير الإتقان البصري</p>
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="timeline-card">
+                    <div class="cartoon-container">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+
+                    <div class="timeline-content">
+                        <h3>2018</h3>
+                        <h4>البداية الصغيرة</h4>
+
+                        <p>
+                            انطلقت الشرارة الأولى حين كان البحث جارياً عن آلات موسيقية احترافية
+                            بجودة عالمية دون جدوى.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-card">
+                    <div class="cartoon-container">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+
+                    <div class="timeline-content">
+                        <h3>2019</h3>
+                        <h4>تأسيس أول استوديو متكامل</h4>
+
+                        <p>
+                            تأسست مساحة احترافية لاختبار أرقى المعدات الصوتية وهندسة الصوت.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-card">
+                    <div class="cartoon-container">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+
+                    <div class="timeline-content">
+                        <h3>2021</h3>
+                        <h4>إطلاق منصة MOSIQATI</h4>
+
+                        <p>
+                            تحول الحلم إلى متجر رقمي رائد يضم أفخم الآلات الموسيقية عالمياً.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-card">
+                    <div class="cartoon-container">
+                        <i class="fa-solid fa-earth-americas"></i>
+                    </div>
+
+                    <div class="timeline-content">
+                        <h3>2023</h3>
+                        <h4>آفاق التوسع العظيم</h4>
+
+                        <p>
+                            توسعت المنصة لتخدم آلاف الموسيقيين وصناع المحتوى المحترفين.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-card">
+                    <div class="cartoon-container">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+
+                    <div class="timeline-content">
+                        <h3>2026</h3>
+                        <h4>صياغة المستقبل الرقمي</h4>
+
+                        <p>
+                            دمج الذكاء الاصطناعي مع التكنولوجيا الصوتية لبناء أكبر مجتمع موسيقي عربي.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+
+        <div class="stats-grid">
+
+            <div class="stat-box">
+                <i class="fa-solid fa-users-viewfinder"></i>
+                <h2>5000+</h2>
+                <p>عميل ومبدع يثق بنا</p>
+            </div>
+
+            <div class="stat-box">
+                <i class="fa-solid fa-guitar"></i>
+                <h2>1200+</h2>
+                <p>أداة موسيقية نادرة</p>
+            </div>
+
+            <div class="stat-box">
+                <i class="fa-solid fa-star-half-stroke"></i>
+                <h2>4.9★</h2>
+                <p>معدل الرضا العام</p>
+            </div>
+
+            <div class="stat-box">
+                <i class="fa-solid fa-headset"></i>
+                <h2>24/7</h2>
+                <p>غرفة قيادة ودعم متكاملة</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+
+        <h2>نحن لا نبيع الآلات فحسب...</h2>
+
+        <p>
+            إننا نهندس الشغف، ونصنع المجد البصري والصوتي،
+            ونمنحك الأداة لتطلق العنان للموسيقى الكامنة في روحك.
+        </p>
+
+        <button onclick="alert('مرحباً بك في MOSIQATI ✨')">
+            ابدأ رحلتك الآن
+        </button>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>جميع الحقوق محفوظة لصالح MOSIQATI © 2026</p>
+
+        <div class="signature">
+            Crafted By MOHAMMED AKWANIN
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("navLinks").classList.toggle("active");
+        }
+    </script>
+
+</body>
+
+</html>

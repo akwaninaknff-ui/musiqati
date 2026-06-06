@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>كيبورد موسيقي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">موسيقاتي 🎵</div>
+    </nav>
+
+    <div class="cart-icon" onclick="toggleCart()">
+        🛒 <span id="cart-count">0</span>
+    </div>
+
+    <div class="cart-panel" id="cart-panel">
+
+
+        <h2>سلة المشتريات</h2>
+
+        <div id="cart-items"></div>
+
+        <h3 id="cart-total">
+            المجموع: 0 JD
+        </h3>
+
+        <button class="checkout-btn" onclick="goToCheckout()">
+
+            إتمام الدفع
+
+        </button>
+
+
+    </div>
+
+    <section class="product-page">
+
+
+        <div class="product-container">
+
+            <img class="product-img"
+                src="https://images.unsplash.com/photo-1598653222000-6b7b7a552625?auto=format&fit=crop&w=1200&q=80">
+
+            <div class="product-info">
+
+                <h1>كيبورد موسيقي احترافي</h1>
+
+                <p>
+                    كيبورد متطور بأصوات احترافية
+                    مناسب للعزف والتسجيل
+                </p>
+
+                <h2 class="price">
+                    450 JD
+                </h2>
+
+                <button class="buy-btn" onclick="addToCart('كيبورد موسيقي',450)">
+
+                    إضافة إلى السلة
+
+                </button>
+                <div class="rating-box">
+                    <div class="stars" data-rating="0">
+                        <span>☆</span><span>☆</span><span>☆</span><span>☆</span><span>☆</span>
+                    </div>
+
+                    <textarea placeholder="اكتب تقييمك..." class="review-text"></textarea>
+
+                    <button onclick="submitReview(this)">إرسال التقييم</button>
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+    <div class="toast" id="toast">
+
+        ✅ تمت الإضافة إلى السلة
+
+    </div>
+
+    <script src="app.js"></script>
+
+    <script>
+        document.querySelectorAll(".stars").forEach(starBox => {
+            const stars = starBox.querySelectorAll("span");
+
+            stars.forEach((star, index) => {
+                star.addEventListener("click", () => {
+                    starBox.setAttribute("data-rating", index + 1);
+
+                    stars.forEach((s, i) => {
+                        s.classList.toggle("active", i <= index);
+                    });
+                });
+            });
+        });
+
+        function submitReview(btn) {
+            const box = btn.parentElement;
+            const rating = box.querySelector(".stars").getAttribute("data-rating");
+            const text = box.querySelector(".review-text").value;
+
+            if (rating == 0 || text.trim() === "") {
+                alert("اختر نجوم واكتب تعليق");
+                return;
+            }
+
+            // رسالة شكراً
+            const toast = document.createElement("div");
+            toast.innerText = "شكراً على تقييمك ⭐";
+            toast.style.position = "fixed";
+            toast.style.bottom = "30px";
+            toast.style.right = "30px";
+            toast.style.background = "#1ed760";
+            toast.style.color = "white";
+            toast.style.padding = "15px 25px";
+            toast.style.borderRadius = "12px";
+            toast.style.fontWeight = "bold";
+            toast.style.zIndex = "99999";
+
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 2500);
+
+            // reset
+            box.querySelector(".review-text").value = "";
+            box.querySelector(".stars").setAttribute("data-rating", "0");
+
+            box.querySelectorAll(".stars span").forEach(s => {
+                s.classList.remove("active");
+            });
+        }
+    </script>
+</body>
+
+</html>

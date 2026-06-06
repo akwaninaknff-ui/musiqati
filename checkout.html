@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        الدفع | موسيقاتي
+    </title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            موسيقاتي 💳
+        </div>
+
+    </nav>
+
+    <!-- CHECKOUT -->
+
+    <section class="checkout-page">
+
+        <div class="checkout-box">
+
+            <h1>
+                إتمام عملية الدفع
+            </h1>
+
+            <input type="text" placeholder="الاسم الكامل">
+
+            <input type="text" placeholder="رقم الهاتف">
+
+            <input type="text" placeholder="العنوان">
+
+            <input type="text" placeholder="رقم البطاقة">
+
+            <button onclick="finishOrder()">
+                تأكيد الطلب
+            </button>
+
+        </div>
+
+    </section>
+
+    <script>
+
+        function finishOrder() {
+
+            alert("تم إرسال طلبك بنجاح 🎉");
+
+            localStorage.removeItem("cart");
+
+            window.location.href = "index.html";
+        }
+
+    </script>
+
+</body>
+
+</html>
